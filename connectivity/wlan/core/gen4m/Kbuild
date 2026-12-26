@@ -12,3 +12,6 @@ ifeq ($(SEGMENT), SP)
 else
     include $(KO_CODE_PATH)/Kbuild.main
 endif
+
+# Log errors, warnings, state changes and events only
+ccflags-y += -DCFG_DEFAULT_DBG_LEVEL=0xf
