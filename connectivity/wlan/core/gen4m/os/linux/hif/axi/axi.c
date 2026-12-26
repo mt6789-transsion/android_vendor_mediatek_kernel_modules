@@ -165,6 +165,15 @@ static int hifAxiProbe(void)
 		goto out;
 	}
 
+#if (CFG_MTK_ANDROID_WMT == 1)
+	/* The region may not have been known yet when the module was loaded */
+	ret = emi_mem_init(prChipInfo, pdev);
+	if (ret) {
+		DBGLOG(INIT, ERROR, "emi_mem_init fail(%d)!\n", ret);
+		goto out;
+	}
+#endif
+
 	if (pfWlanProbe((void *) pdev, (void *) prDriverData) !=
 			WLAN_STATUS_SUCCESS) {
 		DBGLOG(INIT, ERROR, "pfWlanProbe fail!\n");

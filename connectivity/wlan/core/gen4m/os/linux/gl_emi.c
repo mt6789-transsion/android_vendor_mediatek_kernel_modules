@@ -139,6 +139,9 @@ int32_t emi_mem_init(struct mt66xx_chip_info *chip, void *dev)
 	struct EMI_MEM_INFO *emi = &chip->rEmiInfo;
 	int32_t ret = 0;
 
+	if (emi->initialized)
+		return 0;
+
 #if defined(UT_TEST_MODE) && defined(CFG_BUILD_X86_PLATFORM)
 	/* Refer 6765 dts setting */
 	emi->size = 0x400000;
@@ -185,6 +188,16 @@ int32_t emi_mem_init(struct mt66xx_chip_info *chip, void *dev)
 
 	if (emi_is_remap_type(emi->type)) {
 		struct resource *res;
+
+		/* WMT fills in the region only once it has probed the chip */
+		if (!emi->pa || !emi->size) {
+			DBGLOG(HAL, WARN,
+				"EMI not ready yet, pa(%pa) size(0x%x)\n",
+				&emi->pa, emi->size);
+			ret = -EPROBE_DEFER;
+			goto exit;
+		}
+
 		emi->isReqMemRegSuccess = FALSE;
 		res = request_mem_region(emi->pa, emi->size, EMI_NAME);
 		if (!res) {
@@ -197,6 +210,10 @@ int32_t emi_mem_init(struct mt66xx_chip_info *chip, void *dev)
 			emi->isReqMemRegSuccess = TRUE;
 		}
 		emi->va = ioremap(emi->pa, emi->size);
+		if (!emi->va && emi->isReqMemRegSuccess) {
+			release_mem_region(emi->pa, emi->size);
+			emi->isReqMemRegSuccess = FALSE;
+		}
 	}
 
 	if (emi->va == NULL) {
