@@ -818,9 +818,9 @@ const char *gTx_Pwr_Limit_Element[]
 	},
 };
 
-static const int8_t gTx_Pwr_Limit_2g_Ch[] = {
+static const uint8_t gTx_Pwr_Limit_2g_Ch[] = {
 	1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
-static const int8_t gTx_Pwr_Limit_5g_Ch[] = {
+static const uint8_t gTx_Pwr_Limit_5g_Ch[] = {
 	36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56, 58, 60, 62, 64, 100, 102,
 	104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 126, 128, 132,
 	134, 136, 138, 140, 142, 144, 149, 151, 153, 155, 157, 159, 161,
@@ -833,7 +833,7 @@ static const int8_t gTx_Pwr_Limit_5g_Ch[] = {
 #endif
 	};
 #if (CFG_SUPPORT_SINGLE_SKU_6G == 1)
-static const int8_t gTx_Pwr_Limit_6g_Ch[] = {
+static const uint8_t gTx_Pwr_Limit_6g_Ch[] = {
 	1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 33, 35,
 	37, 39,	41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 65, 67, 69,
 	71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 97, 99, 101, 103,
@@ -6450,7 +6450,7 @@ rlmDomainInitTxPwrLimitData_6G(struct ADAPTER *prAdapter)
 	uint8_t ch_cnt = 0;
 	uint8_t ch_idx = 0;
 	uint8_t ch_num = 0;
-	const int8_t *prChannelList = NULL;
+	const uint8_t *prChannelList = NULL;
 	struct TX_PWR_LIMIT_DATA *pTxPwrLimitData = NULL;
 	struct CHANNEL_TX_PWR_LIMIT *prChTxPwrLimit = NULL;
 
@@ -6514,7 +6514,7 @@ rlmDomainInitTxPwrLimitData(struct ADAPTER *prAdapter)
 	uint8_t ch_idx = 0;
 	uint8_t band_idx = 0;
 	uint8_t ch_num = 0;
-	const int8_t *prChannelList = NULL;
+	const uint8_t *prChannelList = NULL;
 	struct TX_PWR_LIMIT_DATA *pTxPwrLimitData = NULL;
 	struct CHANNEL_TX_PWR_LIMIT *prChTxPwrLimit = NULL;
 
@@ -6588,7 +6588,7 @@ rlmDomainSendTxPwrLimitCmd(struct ADAPTER *prAdapter,
 	uint8_t ch_cnt = 0;
 	uint8_t ch_idx = 0;
 	uint8_t band_idx = 0;
-	const int8_t *prChannelList = NULL;
+	const uint8_t *prChannelList = NULL;
 	uint32_t rStatus;
 	uint32_t u4SetQueryInfoLen;
 	uint32_t u4SetCmdTableMaxSize[KAL_NUM_BANDS] = {0};
@@ -6824,7 +6824,7 @@ u_int32_t rlmDomainInitTxPwrLimitPerRateCmd(
 	uint8_t ch_cnt = 0;
 	uint8_t ch_idx = 0;
 	uint8_t band_idx = 0;
-	const int8_t *prChannelList = NULL;
+	const uint8_t *prChannelList = NULL;
 	uint32_t u4SetCmdTableMaxSize[KAL_NUM_BANDS] = {0};
 	uint32_t u4SetCountryTxPwrLimitCmdSize =
 		sizeof(struct CMD_SET_TXPOWER_COUNTRY_TX_POWER_LIMIT_PER_RATE);
@@ -6987,7 +6987,7 @@ u_int32_t rlmDomainInitTxBfBackoffCmd(
 	uint8_t ucChCnt = 0;
 	uint8_t ucBandIdx = 0;
 	uint8_t ucCnt = 0;
-	const int8_t *prChannelList = NULL;
+	const uint8_t *prChannelList = NULL;
 	uint32_t u4SetCmdSize = sizeof(struct CMD_TXPWR_TXBF_SET_BACKOFF);
 	struct CMD_TXPWR_TXBF_CHANNEL_BACKOFF *prChTxBfBackoff = NULL;
 
@@ -7119,7 +7119,7 @@ rlmDomainSendTxPwrLimitPerRateCmd_6G(struct ADAPTER *prAdapter,
 		sizeof(struct CMD_TXPOWER_CHANNEL_POWER_LIMIT_PER_RATE);
 	uint8_t ch_cnt = TX_PWR_LIMIT_6G_CH_NUM;
 	uint8_t ch_idx = 0;
-	const int8_t *prChannelList = &gTx_Pwr_Limit_6g_Ch[0];
+	const uint8_t *prChannelList = &gTx_Pwr_Limit_6g_Ch[0];
 
 	u4SetCmdTableMaxSize = u4SetCountryTxPwrLimitCmdSize +
 	ch_cnt * u4ChPwrLimitSize;
@@ -7330,7 +7330,7 @@ rlmDomainSendTxPwrLimitVlpCmd(struct ADAPTER *prAdapter,
 		sizeof(struct CMD_TXPOWER_CHANNEL_POWER_LIMIT_VLP);
 	uint8_t ch_cnt = TX_PWR_LIMIT_6G_CH_NUM;
 	uint8_t ch_idx = 0;
-	const int8_t *prChannelList = &gTx_Pwr_Limit_6g_Ch[0];
+	const uint8_t *prChannelList = &gTx_Pwr_Limit_6g_Ch[0];
 
 	u4SetCmdTableMaxSize = u4SetCountryTxPwrLimitCmdSize +
 	ch_cnt * u4ChPwrLimitSize;
