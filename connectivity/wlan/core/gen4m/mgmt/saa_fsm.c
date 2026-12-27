@@ -1460,6 +1460,19 @@ uint32_t saaFsmStaState2HandleRxDeauth(struct ADAPTER *prAdapter,
 	return WLAN_STATUS_SUCCESS;
 }
 
+/*
+ * The hardware also passes frames for other group addresses. The AP may send
+ * one to an unknown station, so only accept our own address and broadcast.
+ */
+static u_int8_t saaIsFrameForUs(struct BSS_INFO *prBssInfo,
+				const uint8_t *pucDestAddr)
+{
+	static const uint8_t aucBcAddr[] = BC_MAC_ADDR;
+
+	return EQUAL_MAC_ADDR(prBssInfo->aucOwnMacAddr, pucDestAddr) ||
+	       EQUAL_MAC_ADDR(aucBcAddr, pucDestAddr);
+}
+
 /*----------------------------------------------------------------------------*/
 /*!
  * @brief This function will check the incoming Deauth Frame.
@@ -1537,10 +1550,8 @@ uint32_t saaFsmRunEventRxDeauth(struct ADAPTER *prAdapter,
 
 		if ((UNEQUAL_MAC_ADDR(prStaRec->aucMacAddr,
 			prDeauthFrame->aucSrcAddr)) ||
-		    (prAisBssInfo && IS_UCAST_MAC_ADDR(
-			prDeauthFrame->aucDestAddr) &&
-		     UNEQUAL_MAC_ADDR(prAisBssInfo->aucOwnMacAddr,
-			prDeauthFrame->aucDestAddr))) {
+		    !saaIsFrameForUs(prAisBssInfo,
+			prDeauthFrame->aucDestAddr)) {
 			DBGLOG(SAA, WARN,
 				"Received a Deauth SA[" MACSTR
 				"] DA[" MACSTR "] unmatch Peer[" MACSTR
@@ -1896,6 +1907,14 @@ uint32_t saaFsmRunEventRxDisassoc(struct ADAPTER *prAdapter,
 				"] unmatch target[" MACSTR "]\n",
 				MAC2STR(prDisassocFrame->aucSrcAddr),
 				MAC2STR(prBssDesc->aucBSSID));
+			goto exit;
+		}
+
+		if (!prAisBssInfo || !saaIsFrameForUs(prAisBssInfo,
+			prDisassocFrame->aucDestAddr)) {
+			DBGLOG(SAA, WARN,
+				"Received a DisAssoc for DA[" MACSTR "]\n",
+				MAC2STR(prDisassocFrame->aucDestAddr));
 			goto exit;
 		}
 
