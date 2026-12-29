@@ -16458,7 +16458,7 @@ uint8_t kal_napi_schedule(struct napi_struct *n)
 	}
 	else
 #elif KERNEL_VERSION(4, 0, 0) <= CFG80211_VERSION_CODE
-	if (in_irq()) {
+	if (in_hardirq()) {
 		napi_schedule_irqoff(n);
 		return TRUE;
 	}
