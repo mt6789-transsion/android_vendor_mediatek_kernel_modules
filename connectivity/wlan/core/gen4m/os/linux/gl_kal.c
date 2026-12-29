@@ -1,3 +1,4 @@
+#include <x6837_alarm_compat.h>
 // SPDX-License-Identifier: BSD-2-Clause
 /*
  * Copyright (c) 2021 MediaTek Inc.

@@ -1,3 +1,4 @@
+#include <x6837_alarm_compat.h>
 /* SPDX-License-Identifier: GPL-2.0 */
 /*
  * Copyright (c) 2019 MediaTek Inc.

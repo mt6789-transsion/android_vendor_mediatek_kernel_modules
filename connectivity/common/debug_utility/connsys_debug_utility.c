@@ -1,3 +1,4 @@
+#include <x6837_alarm_compat.h>
 /*
  * Copyright (C) 2016 MediaTek Inc.
  *
