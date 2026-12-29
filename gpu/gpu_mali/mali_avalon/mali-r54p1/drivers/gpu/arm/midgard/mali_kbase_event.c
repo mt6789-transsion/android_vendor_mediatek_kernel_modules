@@ -174,7 +174,7 @@ int kbase_event_init(struct kbase_context *kctx)
 	INIT_LIST_HEAD(&kctx->event_list);
 	INIT_LIST_HEAD(&kctx->event_coalesce_list);
 	mutex_init(&kctx->event_mutex);
-	kctx->event_workq = alloc_workqueue("kbase_event", WQ_MEM_RECLAIM, 1);
+	kctx->event_workq = alloc_workqueue("kbase_event", WQ_PERCPU | WQ_MEM_RECLAIM, 1);
 
 	if (kctx->event_workq == NULL)
 		return -EINVAL;

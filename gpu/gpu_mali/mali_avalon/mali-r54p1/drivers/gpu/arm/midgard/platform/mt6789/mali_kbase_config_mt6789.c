@@ -85,7 +85,7 @@ static void gpu_on_qos_set(bool on)
 			WRITE_ONCE(gpu_qos_cur, lat);
 		}
 	} else {
-		mod_delayed_work(system_wq, &gpu_on_qos_work,
+		mod_delayed_work(system_percpu_wq, &gpu_on_qos_work,
 				 msecs_to_jiffies(max(gpu_off_release_ms, 0)));
 	}
 }
