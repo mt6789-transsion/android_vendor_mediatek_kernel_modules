@@ -1,3 +1,5 @@
+subdir-ccflags-y += -I$(DEVICE_MODULES_PATH)/include
+subdir-ccflags-y += -include $(DEVICE_MODULES_PATH)/include/x6837_string_compat.h
 export DEVICE_MODULES_PATH ?= $(abspath $(src)/../dm)
 export BT_PLATFORM := connac1x
 export CONNAC_VER := 1_0
